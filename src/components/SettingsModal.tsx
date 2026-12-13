@@ -7,7 +7,34 @@ interface SettingsModalProps {
   onClose: () => void
 }
 
-const PREVIEW_TILES = [0, 18, 32] as const // 一万、幺鸡、发财
+const PREVIEW_TILES = [0, 9, 18, 31] as const // 一万、一筒、幺鸡、白板
+
+const OPEN_SOURCE_CREDITS = [
+  {
+    label: '中式牌面（幺鸡）',
+    name: 'Cangjie6 / Wikimedia Commons',
+    url: 'https://commons.wikimedia.org/wiki/File:Mahjong_eg_Tsingtao.jpg',
+    license: 'CC BY-SA 4.0',
+  },
+  {
+    label: '中式 / 台式 / 港式牌面',
+    name: 'samoheen/mahjong-tiles',
+    url: 'https://github.com/samoheen/mahjong-tiles',
+    license: 'CC0',
+  },
+  {
+    label: '日本牌面',
+    name: 'FluffyStuff/riichi-mahjong-tiles',
+    url: 'https://github.com/FluffyStuff/riichi-mahjong-tiles',
+    license: 'CC0',
+  },
+  {
+    label: 'Logo 字体',
+    name: 'Ma Shan Zheng',
+    url: 'https://fonts.google.com/specimen/Ma+Shan+Zheng',
+    license: 'OFL',
+  },
+] as const
 
 export function SettingsModal({ open, onClose }: SettingsModalProps) {
   const { tileTheme, setTileTheme } = useTileTheme()
@@ -84,6 +111,28 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
               )
             })}
           </div>
+        </section>
+
+        <section className="settings-section">
+          <h3 className="settings-section-title">开源致谢</h3>
+          <ul className="settings-credits-list">
+            {OPEN_SOURCE_CREDITS.map(item => (
+              <li key={item.name} className="settings-credit-item">
+                <span className="settings-credit-label">{item.label}</span>
+                <span className="settings-credit-source">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="settings-credit-link"
+                  >
+                    {item.name}
+                  </a>
+                  <span className="settings-credit-license">{item.license}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </div>

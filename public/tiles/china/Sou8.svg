@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420" fill="none" aria-labelledby="title desc" role="img" viewBox="0 0 300 420"><title id="title">Chinese mahjong — 8 bamboos (八条)</title><desc id="desc">Classic mainland Chinese symmetrical W/M 8-bamboos motif with hollow bamboo channels.</desc><g id="bamboos-8">
+  <defs>
+    <mask id="sou8-mask" x="0" y="0" width="300" height="420" maskUnits="userSpaceOnUse">
+      <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="33" stroke-linecap="round" stroke-linejoin="round">
+        <path fill="none" d="M66 56 L66 186 L150 84 L234 186 L234 56"/>
+        <path fill="none" d="M66 364 L66 234 L150 336 L234 234 L234 364"/>
+      </g>
+      <g fill="#FFFFFF">
+        <circle cx="66" cy="56" r="18" /><circle cx="234" cy="56" r="18" /><circle cx="66" cy="364" r="18" /><circle cx="234" cy="364" r="18" /><circle cx="66" cy="121" r="16" /><circle cx="234" cy="121" r="16" /><circle cx="66" cy="299" r="16" /><circle cx="234" cy="299" r="16" />
+      </g>
+      <g fill="none" stroke="#000000" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M66 56 L66 186 L150 84 L234 186 L234 56"/>
+        <path d="M66 364 L66 234 L150 336 L234 234 L234 364"/>
+      </g>
+      <circle cx="66" cy="121" r="5" fill="#000000"/>
+      <circle cx="234" cy="121" r="5" fill="#000000"/>
+      <circle cx="66" cy="299" r="5" fill="#000000"/>
+      <circle cx="234" cy="299" r="5" fill="#000000"/>
+    </mask>
+  </defs>
+  <rect x="0" y="0" width="300" height="420" fill="#0A6A37" mask="url(#sou8-mask)"/>
+</g></svg>

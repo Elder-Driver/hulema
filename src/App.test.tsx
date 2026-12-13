@@ -165,11 +165,14 @@ describe('手牌分析页面', () => {
   })
 
   it('支持在设置中切换牌面样式并持久化，支持按钮与 Escape 关闭', () => {
-    expect(container.querySelector('.tile-picker img.tile-svg')?.getAttribute('src')).toBe('/tiles/Man1.svg')
+    expect(container.querySelector('.tile-picker img.tile-svg')?.getAttribute('src')).toBe('/tiles/china/Man1.svg')
 
     click('设置')
     expect(container.querySelector('[role="dialog"]')).toBeTruthy()
     expect(container.textContent).toContain('牌面样式')
+    expect(container.textContent).toContain('开源致谢')
+    expect(container.textContent).toContain('samoheen/mahjong-tiles')
+    expect(container.textContent).toContain('FluffyStuff/riichi-mahjong-tiles')
 
     const radio = (name: string) => {
       const btn = [...container.querySelectorAll('[role="radio"]')].find(el => el.textContent?.includes(name))
@@ -177,13 +180,21 @@ describe('手牌分析页面', () => {
       return btn as HTMLButtonElement
     }
 
+    act(() => radio('台式牌面').click())
+    expect(container.querySelector('.tile-picker img.tile-svg')?.getAttribute('src')).toBe('/tiles/taiwan/Man1.svg')
+    expect(dom.localStorage.getItem('hulema:tileTheme')).toBe('taiwan')
+
     act(() => radio('港式牌面').click())
     expect(container.querySelector('.tile-picker img.tile-svg')?.getAttribute('src')).toBe('/tiles/hongkong/Man1.svg')
     expect(dom.localStorage.getItem('hulema:tileTheme')).toBe('hongkong')
 
-    act(() => radio('台式牌面').click())
-    expect(container.querySelector('.tile-picker img.tile-svg')?.getAttribute('src')).toBe('/tiles/taiwan/Man1.svg')
-    expect(dom.localStorage.getItem('hulema:tileTheme')).toBe('taiwan')
+    act(() => radio('日本牌面').click())
+    expect(container.querySelector('.tile-picker img.tile-svg')?.getAttribute('src')).toBe('/tiles/Man1.svg')
+    expect(dom.localStorage.getItem('hulema:tileTheme')).toBe('classic')
+
+    act(() => radio('中式牌面').click())
+    expect(container.querySelector('.tile-picker img.tile-svg')?.getAttribute('src')).toBe('/tiles/china/Man1.svg')
+    expect(dom.localStorage.getItem('hulema:tileTheme')).toBe('china')
 
     click('关闭设置')
     expect(container.querySelector('[role="dialog"]')).toBeNull()

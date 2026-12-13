@@ -1,11 +1,12 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 
-export type TileThemeId = 'classic' | 'hongkong' | 'taiwan'
+export type TileThemeId = 'china' | 'classic' | 'hongkong' | 'taiwan'
 
 export const TILE_THEMES: ReadonlyArray<{ id: TileThemeId; name: string }> = [
-  { id: 'classic', name: '经典牌面' },
-  { id: 'hongkong', name: '港式牌面' },
+  { id: 'china', name: '中式牌面' },
   { id: 'taiwan', name: '台式牌面' },
+  { id: 'hongkong', name: '港式牌面' },
+  { id: 'classic', name: '日本牌面' },
 ]
 
 const TILE_FILES: readonly string[] = [
@@ -25,15 +26,15 @@ const TILE_FILES: readonly string[] = [
 const STORAGE_KEY = 'hulema:tileTheme'
 
 function isTileThemeId(value: string | null): value is TileThemeId {
-  return value === 'classic' || value === 'hongkong' || value === 'taiwan'
+  return value === 'china' || value === 'classic' || value === 'hongkong' || value === 'taiwan'
 }
 
 function readStoredTileTheme(): TileThemeId {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
-    return isTileThemeId(raw) ? raw : 'classic'
+    return isTileThemeId(raw) ? raw : 'china'
   } catch {
-    return 'classic'
+    return 'china'
   }
 }
 
@@ -49,7 +50,7 @@ interface TileThemeContextValue {
 }
 
 const TileThemeContext = createContext<TileThemeContextValue>({
-  tileTheme: 'classic',
+  tileTheme: 'china',
   setTileTheme: () => {},
 })
 

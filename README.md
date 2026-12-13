@@ -49,4 +49,7 @@ pnpm run deploy
 
 ## 开源致谢
 
-- 麻将矢量牌面素材来自开源公共领域（CC0）项目 [FluffyStuff/riichi-mahjong-tiles](https://github.com/FluffyStuff/riichi-mahjong-tiles)，已本地化存储在 `public/tiles/` 目录中。
+- 中式矢量麻将牌面存储在 `public/tiles/china/` 目录中，其中万子与风箭牌面基于 [samoheen/mahjong-tiles](https://github.com/samoheen/mahjong-tiles)（CC0）配色适配，筒子、二～九条与白板为 CC0 原创重绘，「一条（幺鸡）」矢量化自 Wikimedia Commons [File:Mahjong_eg_Tsingtao.jpg](https://commons.wikimedia.org/wiki/File:Mahjong_eg_Tsingtao.jpg)（作者 `Cangjie6`，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)）。
+- 台式 / 港式矢量麻将牌面来自开源公共领域（CC0）项目 [samoheen/mahjong-tiles](https://github.com/samoheen/mahjong-tiles)，已本地化存储在 `public/tiles/taiwan/` 与 `public/tiles/hongkong/` 目录中。
+- 日本矢量麻将牌面来自开源公共领域（CC0）项目 [FluffyStuff/riichi-mahjong-tiles](https://github.com/FluffyStuff/riichi-mahjong-tiles)，已本地化存储在 `public/tiles/` 目录中。
+- 站点 Logo 书法字体使用 [Ma Shan Zheng](https://fonts.google.com/specimen/Ma+Shan+Zheng)（SIL Open Font License）。

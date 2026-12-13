@@ -1,0 +1,8 @@
+Mahjong tile SVG assets in this directory are derived from:
+https://github.com/FluffyStuff/riichi-mahjong-tiles
+
+Original assets are dedicated to the public domain under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Note: Haku.svg has been replaced with a traditional blue double-frame white dragon SVG
+for clarity across Chinese and Japanese rulesets, also released under CC0 1.0.
